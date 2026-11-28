@@ -142,3 +142,31 @@ h3 {
   padding: 30px;
   flex-grow: 1;
 }
+
+.features {
+  list-style: none;
+}
+
+.features li {
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+}
+
+.features li i {
+  margin-right: 10px;
+  font-size: 0.9rem;
+}
+
+.features li i.fa-check {
+  color: var(--primary-color);
+}
+
+.features li i.fa-times {
+  color: #ef4444;
+}
+
+.features li.disabled {
+  opacity: 0.7;
+  color: var(--text-gray);
+}
