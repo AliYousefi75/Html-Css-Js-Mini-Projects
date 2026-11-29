@@ -293,3 +293,39 @@ h3 {
   color: var(--primary-color);
 }
 
+@media (max-width: 768px) {
+  body {
+    padding: 30px 15px;
+  }
+
+  header {
+    margin-bottom: 30px;
+  }
+
+  header h1 {
+    font-size: 2rem;
+  }
+
+  .pricing-cards {
+    grid-template-columns: 1fr;
+    min-width: 400px;
+    margin: 0 auto 40px;
+  }
+
+  .card,
+  .popular {
+    transform: none;
+  }
+  .card:hover,
+  .popular:hover {
+    transform: translateY(-5px);
+  }
+
+  .testimonial {
+    margin-top: 40px;
+  }
+
+  .quote {
+    padding: 30px;
+  }
+}
