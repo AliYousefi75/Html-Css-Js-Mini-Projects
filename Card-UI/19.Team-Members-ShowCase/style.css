@@ -25,3 +25,56 @@
   --shadow-color-primary: rgba(139, 92, 246, 0.3);
   --shadow-color-primary-hover: rgba(139, 92, 246, 0.4);
 }
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 50px 15px;
+  line-height: 1.6;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+header h1 {
+  font-size: 2.7rem;
+  margin-bottom: 15px;
+  background: linear-gradient(to right, var(--primary-color), var(--primary-light));
+  background-clip: text;
+  -webkit-background-clip: text; /* For Safari*/
+  color: transparent;
+  display: inline-block;
+  position: relative;
+}
+
+header h1::after {
+  content: "";
+  position: absolute;
+  width: 60px;
+  height: 4px;
+  background: var(--primary-gradient);
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 2px;
+}
+
+header p {
+  color: var(--text-gray);
+  font-size: 1.1rem;
+  max-width: 600px;
+  margin: 0 auto;
+  margin-top: 20px;
+}
