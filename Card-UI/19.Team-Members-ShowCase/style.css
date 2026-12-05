@@ -167,3 +167,37 @@ header p {
   justify-content: space-between;
   border-top: 1px solid var(--border-light);
 }
+
+.bio {
+  color: var(--text-gray);
+  font-size: 0.95rem;
+  margin-bottom: 25px;
+  flex-grow: 1;
+  line-height: 1.6;
+}
+
+.social-links {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+}
+
+.social-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  text-decoration: none;
+  background-color: var(--bg-overlay);
+  color: var(--text-light);
+  transition: all 0.3s ease;
+}
+
+.social-icon:hover {
+  background-color: var(--primary-color);
+  color: var(--text-dark);
+  transform: translateY(-3px);
+}
+
