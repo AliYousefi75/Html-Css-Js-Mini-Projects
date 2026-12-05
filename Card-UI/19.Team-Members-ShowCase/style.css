@@ -201,3 +201,37 @@ header p {
   transform: translateY(-3px);
 }
 
+.team-cta {
+  text-align: center;
+  margin-top: 30px;
+  padding: 40px;
+  background-color: var(--bg-overlay);
+  border-radius: var(--border-radius);
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.team-cta::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: var(--primary-gradient);
+  width: 100%;
+  height: 5px;
+}
+
+.team-cta h2 {
+  font-size: 1.8rem;
+  margin-bottom: 15px;
+  color: var(--primary-light);
+}
+
+.team-cta p {
+  color: var(--text-gray);
+  max-width: 500px;
+  margin: 0 auto 25px;
+}
+
+
