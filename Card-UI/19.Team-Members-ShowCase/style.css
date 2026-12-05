@@ -234,4 +234,22 @@ header p {
   margin: 0 auto 25px;
 }
 
+.cta-button {
+  display: inline-block;
+  padding: 12px 25px;
+  background: var(--primary-gradient);
+  text-decoration: none;
+  color: var(--text-dark);
+  font-weight: 600;
+  font-size: 1rem;
+  border-radius: 30px;
+  transition: all 0.3s ease-in-out;
+  box-shadow: 0 5px 15px var(--shadow-color-primary);
+}
+
+.cta-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px var(--shadow-color-primary-hover);
+}
+
 
