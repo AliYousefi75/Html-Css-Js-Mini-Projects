@@ -252,4 +252,25 @@ header p {
   box-shadow: 0 8px 20px var(--shadow-color-primary-hover);
 }
 
+@media (max-width: 768px) {
+  header {
+    margin-bottom: 40px;
+  }
+
+  header h1 {
+    font-size: 2.2rem;
+  }
+
+  .team-grid {
+    gap: 20px;
+  }
+
+  .team-cta {
+    padding: 30px 20px;
+  }
+
+  .team-cta h2 {
+    font-size: 1.5rem;
+  }
+}
 
