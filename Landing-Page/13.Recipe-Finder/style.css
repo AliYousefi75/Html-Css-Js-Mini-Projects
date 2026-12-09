@@ -209,3 +209,26 @@ button:hover {
 .meal-details-instructions h3 {
   margin-bottom: 0.5rem;
 }
+
+.ingredients-list {
+  list-style-type: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 8px;
+  margin-bottom: 1.5rem;
+  width: 100%;
+}
+
+.ingredients-list li {
+  display: flex;
+  align-items: center;
+  padding: 6px 10px;
+  background-color: var(--background-light);
+  border-radius: var(--border-radius);
+  font-size: 0.9rem;
+}
+
+.ingredients-list li i {
+  color: var(--secondary);
+  margin-right: 8px;
+}
