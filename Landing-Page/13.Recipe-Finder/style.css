@@ -275,3 +275,27 @@ button:hover {
 .hidden {
   display: none;
 }
+
+@media (max-width: 600px) {
+  .search-container {
+    flex-direction: column;
+  }
+
+  button#search-btn {
+    width: 100%;
+    padding: 10px;
+  }
+
+  .meals-container {
+    grid-template-columns: 1fr;
+  }
+
+  .meal-details-img {
+    max-width: 100%;
+  }
+
+  .ingredients-list {
+    grid-template-columns: 1fr;
+  }
+}
+
