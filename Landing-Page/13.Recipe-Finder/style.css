@@ -232,3 +232,19 @@ button:hover {
   color: var(--secondary);
   margin-right: 8px;
 }
+
+.youtube-link {
+  display: inline-block;
+  background-color: #ff0000;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: 600;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+
+.youtube-link i {
+  margin-right: 8px;
+}
