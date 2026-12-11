@@ -11,3 +11,13 @@ const backBtn = document.getElementById("back-btn");
 const BASE_URL = "https://www.themealdb.com/api/json/v1/1/";
 const SEARCH_URL = `${BASE_URL}search.php?s=`;
 const LOOKUP_URL = `${BASE_URL}lookup.php?i=`;
+
+searchBtn.addEventListener("click", searchMeals);
+
+mealsContainer.addEventListener("click", handleMealClick);
+
+backBtn.addEventListener("click", () => mealDetails.classList.add("hidden"));
+
+searchInput.addEventListener("keypress", (e) => {
+  if (e.key === "Enter") searchMeals();
+});
