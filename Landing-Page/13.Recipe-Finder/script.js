@@ -21,3 +21,40 @@ backBtn.addEventListener("click", () => mealDetails.classList.add("hidden"));
 searchInput.addEventListener("keypress", (e) => {
   if (e.key === "Enter") searchMeals();
 });
+
+async function searchMeals() {
+  const searchTerm = searchInput.value.trim();
+
+  // handled the edge case
+  if (!searchTerm) {
+    errorContainer.textContent = "Please enter a search term";
+    errorContainer.classList.remove("hidden");
+    return;
+  }
+
+  try {
+    resultHeading.textContent = `Searching for "${searchTerm}"...`;
+    mealsContainer.innerHTML = "";
+    errorContainer.classList.add("hidden");
+
+    // fetch meals from API
+    // www.themealdb.com/api/json/v1/1/search.php?s=chicken
+    const response = await fetch(`${SEARCH_URL}${searchTerm}`);
+    const data = await response.json();
+
+    if (data.meals === null) {
+      // no meals found
+      resultHeading.textContent = ``;
+      mealsContainer.innerHTML = "";
+      errorContainer.textContent = `No recipes found for "${searchTerm}". Try another search term!`;
+      errorContainer.classList.remove("hidden");
+    } else {
+      resultHeading.textContent = `Search results for "${searchTerm}":`;
+      displayMeals(data.meals);
+      searchInput.value = "";
+    }
+  } catch (error) {
+    errorContainer.textContent = "Something went wrong. Please try again later.";
+    errorContainer.classList.remove("hidden");
+  }
+}
