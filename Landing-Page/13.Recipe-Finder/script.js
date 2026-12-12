@@ -58,3 +58,20 @@ async function searchMeals() {
     errorContainer.classList.remove("hidden");
   }
 }
+
+function displayMeals(meals) {
+  mealsContainer.innerHTML = "";
+
+  // loop through meals and create a card for each meal
+  meals.forEach((meal) => {
+    mealsContainer.innerHTML += `
+      <div class="meal" data-meal-id="${meal.idMeal}">
+        <img src="${meal.strMealThumb}" alt="${meal.strMeal}">
+        <div class="meal-info">
+          <h3 class="meal-title">${meal.strMeal}</h3>
+          ${meal.strCategory ? `<div class="meal-category">${meal.strCategory}</div>` : ""}
+        </div>
+      </div>
+    `;
+  });
+}
