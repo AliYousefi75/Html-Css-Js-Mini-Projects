@@ -75,3 +75,11 @@ function displayMeals(meals) {
     `;
   });
 }
+
+async function handleMealClick(e) {
+  const mealEl = e.target.closest(".meal");
+  if (!mealEl) return;
+
+  const mealId = mealEl.getAttribute("data-meal-id");
+
+}
