@@ -82,4 +82,64 @@ async function handleMealClick(e) {
 
   const mealId = mealEl.getAttribute("data-meal-id");
 
+  try {
+    const response = await fetch(`${LOOKUP_URL}${mealId}`);
+    const data = await response.json();
+
+    if (data.meals && data.meals[0]) {
+      const meal = data.meals[0];
+
+      const ingredients = [];
+
+      for (let i = 1; i <= 20; i++) {
+        if (meal[`strIngredient${i}`] && meal[`strIngredient${i}`].trim() !== "") {
+          ingredients.push({
+            ingredient: meal[`strIngredient${i}`],
+            measure: meal[`strMeasure${i}`],
+          });
+        }
+      }
+
+      // display meal details
+      mealDetailsContent.innerHTML = `
+           <img src="${meal.strMealThumb}" alt="${meal.strMeal}" class="meal-details-img">
+           <h2 class="meal-details-title">${meal.strMeal}</h2>
+           <div class="meal-details-category">
+             <span>${meal.strCategory || "Uncategorized"}</span>
+           </div>
+           <div class="meal-details-instructions">
+             <h3>Instructions</h3>
+             <p>${meal.strInstructions}</p>
+           </div>
+           <div class="meal-details-ingredients">
+             <h3>Ingredients</h3>
+             <ul class="ingredients-list">
+               ${ingredients
+                 .map(
+                   (item) => `
+                 <li><i class="fas fa-check-circle"></i> ${item.measure} ${item.ingredient}</li>
+               `
+                 )
+                 .join("")}
+             </ul>
+           </div>
+           ${
+             meal.strYoutube
+               ? `
+             <a href="${meal.strYoutube}" target="_blank" class="youtube-link">
+               <i class="fab fa-youtube"></i> Watch Video
+             </a>
+           `
+               : ""
+           }
+         `;
+
+      mealDetails.classList.remove("hidden");
+      mealDetails.scrollIntoView({ behavior: "smooth" });
+    }
+  } catch (error) {
+    errorContainer.textContent = "Could not load recipe details. Please try again later.";
+    errorContainer.classList.remove("hidden");
+  }
+
 }
