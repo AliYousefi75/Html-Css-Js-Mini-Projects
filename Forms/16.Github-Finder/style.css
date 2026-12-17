@@ -48,3 +48,24 @@ header p {
   color: var(--text-gray);
   font-size: 1rem;
 }
+
+.search-container {
+  display: flex;
+  margin-bottom: 30px;
+  gap: 10px;
+}
+
+input[type="text"] {
+  flex: 1;
+  padding: 12px 16px;
+  font-size: 1rem;
+  border-radius: var(--border-radius);
+  border: none;
+  background-color: var(--card-bg);
+  color: var(--text-light);
+  outline: none;
+}
+
+input[type="text"]:focus {
+  box-shadow: 0 0 0 2px var(--primary-color);
+}
