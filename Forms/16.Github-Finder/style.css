@@ -27,3 +27,24 @@ body {
   font-family: sans-serif;
   line-height: 1.6;
 }
+
+.container {
+  width: 100%;
+  max-width: 800px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+h1 {
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+  color: var(--primary-color);
+}
+
+header p {
+  color: var(--text-gray);
+  font-size: 1rem;
+}
