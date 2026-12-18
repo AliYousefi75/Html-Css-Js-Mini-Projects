@@ -85,3 +85,74 @@ button {
 button:hover {
   background-color: var(--primary-dark);
 }
+
+#profile-container {
+  background-color: var(--card-bg);
+  border-radius: var(--border-radius);
+  padding: 25px;
+  box-shadow: var(--shadow-md);
+  margin-bottom: 20px;
+}
+
+.profile-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 25px;
+  margin-bottom: 25px;
+}
+
+#avatar {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--primary-color);
+}
+
+.profile-info {
+  flex: 1;
+}
+
+#name {
+  font-size: 1.5rem;
+  margin-bottom: 5px;
+}
+
+#username {
+  color: var(--primary-color);
+  margin-bottom: 10px;
+}
+
+.bio {
+  color: var(--text-gray);
+  margin-bottom: 15px;
+}
+
+.location-date {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 15px;
+  color: var(--text-gray);
+  font-size: 0.9rem;
+}
+
+.location-date i {
+  color: var(--primary-color);
+  margin-right: 5px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 8px 16px;
+  background-color: var(--primary-color);
+  color: #000;
+  text-decoration: none;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: background-color 0.3s;
+}
+
+.btn:hover {
+  background-color: var(--primary-dark);
+}
