@@ -69,3 +69,19 @@ input[type="text"] {
 input[type="text"]:focus {
   box-shadow: 0 0 0 2px var(--primary-color);
 }
+
+button {
+  background-color: var(--primary-color);
+  color: #000;
+  border: none;
+  border-radius: var(--border-radius);
+  padding: 0 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+button:hover {
+  background-color: var(--primary-dark);
+}
