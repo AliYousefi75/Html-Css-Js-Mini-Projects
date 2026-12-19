@@ -306,3 +306,28 @@ button:hover {
   border: 1px dashed rgba(255, 255, 255, 0.1);
   border-radius: var(--border-radius);
 }
+
+/* Responsive design for mobile devices */
+@media (max-width: 600px) {
+  .profile-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .location-date {
+    justify-content: center;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .stats,
+  .additional-info {
+    flex-direction: column;
+    grid-template-columns: 1fr;
+  }
+
+  .info-item {
+    justify-content: center;
+  }
+}
