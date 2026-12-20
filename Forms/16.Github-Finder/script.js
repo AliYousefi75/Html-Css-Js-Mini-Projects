@@ -62,3 +62,48 @@ async function fetchRepositories(reposUrl) {
     reposContainer.innerHTML = `<div class="no-repos">${error.message}</div>`;
   }
 }
+
+function displayRepos(repos) {
+  if (repos.length === 0) {
+    reposContainer.innerHTML = '<div class="no-repos">No repositories found</div>';
+    return;
+  }
+
+  reposContainer.innerHTML = "";
+
+  repos.forEach((repo) => {
+    const repoCard = document.createElement("div");
+    repoCard.className = "repo-card";
+
+    const updatedAt = formatDate(repo.updated_at);
+
+    repoCard.innerHTML = `
+      <a href="${repo.html_url}" target="_blank" class="repo-name">
+        <i class="fas fa-code-branch"></i> ${repo.name}
+      </a>
+      <p class="repo-description">${repo.description || "No description available"}</p>
+      <div class="repo-meta">
+        ${
+          repo.language
+            ? `
+          <div class="repo-meta-item">
+            <i class="fas fa-circle"></i> ${repo.language}
+          </div>
+        `
+            : ""
+        }
+        <div class="repo-meta-item">
+          <i class="fas fa-star"></i> ${repo.stargazers_count}
+        </div>
+        <div class="repo-meta-item">
+          <i class="fas fa-code-fork"></i> ${repo.forks_count}
+        </div>
+        <div class="repo-meta-item">
+          <i class="fas fa-history"></i> ${updatedAt}
+        </div>
+      </div>
+    `;
+
+    reposContainer.appendChild(repoCard);
+  });
+}
