@@ -50,3 +50,15 @@ async function searchUser() {
     showError();
   }
 }
+
+async function fetchRepositories(reposUrl) {
+  reposContainer.innerHTML = '<div class="loading-repos">Loading repositories...</div>';
+
+  try {
+    const response = await fetch(reposUrl + "?per_page=6");
+    const repos = await response.json();
+    displayRepos(repos);
+  } catch (error) {
+    reposContainer.innerHTML = `<div class="no-repos">${error.message}</div>`;
+  }
+}
