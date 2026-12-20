@@ -25,3 +25,28 @@ searchBtn.addEventListener("click", searchUser);
 searchInput.addEventListener("keypress", (e) => {
   if (e.key === "Enter") searchUser();
 });
+
+async function searchUser() {
+  const username = searchInput.value.trim();
+
+  if (!username) return alert("Please enter a username");
+
+  try {
+    // reset the ui
+    profileContainer.classList.add("hidden");
+    errorContainer.classList.add("hidden");
+
+    // https://api.github.com/users/burakorkmez
+    const response = await fetch(`https://api.github.com/users/${username}`);
+    if (!response.ok) throw new Error("User not found");
+
+    const userData = await response.json();
+    console.log("user data is here", userData);
+
+    displayUserData(userData);
+
+    fetchRepositories(userData.repos_url);
+  } catch (error) {
+    showError();
+  }
+}
