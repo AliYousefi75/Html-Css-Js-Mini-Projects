@@ -153,3 +153,14 @@ function showError() {
   errorContainer.classList.remove("hidden");
   profileContainer.classList.add("hidden");
 }
+
+function formatDate(dateString) {
+  return new Date(dateString).toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+  });
+}
+
+searchInput.value = "burakorkmez";
+searchUser();
