@@ -148,3 +148,8 @@ function displayUserData(user) {
   // show the profile
   profileContainer.classList.remove("hidden");
 }
+
+function showError() {
+  errorContainer.classList.remove("hidden");
+  profileContainer.classList.add("hidden");
+}
