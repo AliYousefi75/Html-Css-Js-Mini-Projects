@@ -107,3 +107,44 @@ function displayRepos(repos) {
     reposContainer.appendChild(repoCard);
   });
 }
+
+function displayUserData(user) {
+  avatar.src = user.avatar_url;
+  nameElement.textContent = user.name || user.login;
+  usernameElement.textContent = `@${user.login}`;
+  bioElement.textContent = user.bio || "No bio available";
+
+  locationElement.textContent = user.location || "Not specified";
+  joinedDateElement.textContent = formatDate(user.created_at);
+
+  profileLink.href = user.html_url;
+  followers.textContent = user.followers;
+  following.textContent = user.following;
+  repos.textContent = user.public_repos;
+
+  if (user.company) companyElement.textContent = user.company;
+  else companyElement.textContent = "Not specified";
+
+  if (user.blog) {
+    blogElement.textContent = user.blog;
+    blogElement.href = user.blog.startsWith("http") ? user.blog : `https://${user.blog}`;
+  } else {
+    blogElement.textContent = "No website";
+    blogElement.href = "#";
+  }
+
+  blogContainer.style.display = "flex";
+
+  if (user.twitter_username) {
+    twitterElement.textContent = `@${user.twitter_username}`;
+    twitterElement.href = `https://twitter.com/${user.twitter_username}`;
+  } else {
+    twitterElement.textContent = "No Twitter";
+    twitterElement.href = "#";
+  }
+
+  twitterContainer.style.display = "flex";
+
+  // show the profile
+  profileContainer.classList.remove("hidden");
+}
