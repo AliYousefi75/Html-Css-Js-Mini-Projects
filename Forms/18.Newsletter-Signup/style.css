@@ -25,3 +25,20 @@ body {
   align-items: center;
   color: var(--text-primary);
 }
+
+.signup-container {
+  background-color: var(--container-bg);
+  padding: 2.5rem;
+  border-radius: 1rem;
+  box-shadow: 0 10px 30px var(--shadow-color);
+  text-align: center;
+  max-width: 400px;
+  width: 90%;
+  border: 1px solid var(--border-color);
+}
+
+.icon-container {
+  margin-bottom: 1.5rem;
+  font-size: 2.5rem;
+  color: var(--primary-color);
+}
