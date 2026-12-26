@@ -1,0 +1,25 @@
+:root {
+  --bg: #050505;
+  --text: #ffffff;
+  --text-dim: #8a8a8a;
+  --accent: #6366f1;
+  --accent-light: #818cf8;
+  --glow: rgba(99, 102, 241, 0.5);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Space Grotesk", sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
