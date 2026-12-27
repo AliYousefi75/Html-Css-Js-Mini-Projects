@@ -343,3 +343,39 @@ body {
 .hidden {
   display: none;
 }
+
+@media (max-width: 600px) {
+  .container {
+    padding: 1.5rem;
+  }
+
+  .logo {
+    margin-bottom: 2rem;
+  }
+
+  .countdown {
+    gap: 0.5rem;
+  }
+
+  .time-block {
+    padding: 1rem;
+    min-width: 70px;
+  }
+
+  .time-value {
+    font-size: 1.75rem;
+  }
+
+  .separator {
+    font-size: 1.5rem;
+  }
+
+  .email-form {
+    flex-direction: column;
+  }
+
+  .email-form button {
+    width: 100%;
+    justify-content: center;
+  }
+}
