@@ -32,3 +32,21 @@ function updateCountdown() {
 
 // init call
 updateCountdown();
+
+// update every second
+setInterval(updateCountdown, 1000);
+
+emailForm.addEventListener("submit", (e) => {
+  e.preventDefault(); // this will make sure to not reaload the page
+
+  const button = emailForm.querySelector("button");
+
+  button.innerHTML = "<i class='fa-solid fa-spinner fa-spin'></i>";
+  button.disabled = true;
+
+  // simulate an api call
+  setTimeout(() => {
+    emailForm.classList.add("hidden");
+    successMessage.classList.remove("hidden");
+  }, 1000);
+});
