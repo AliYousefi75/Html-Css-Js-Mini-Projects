@@ -1,0 +1,26 @@
+:root {
+  --bg: #0a0a0a;
+  --card-bg: #141414;
+  --text: #ffffff;
+  --text-dim: #a1a1aa;
+  --text-muted: #71717a;
+  --accent: #e11d48;
+  --accent-dark: #be123c;
+  --accent-light: rgba(225, 29, 72, 0.15);
+  --border: rgba(255, 255, 255, 0.1);
+  --input-bg: rgba(255, 255, 255, 0.05);
+  --radius: 12px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
