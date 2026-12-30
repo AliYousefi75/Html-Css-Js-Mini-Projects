@@ -316,3 +316,30 @@ a {
 .hidden {
   display: none;
 }
+
+@media (max-width: 900px) {
+  .container {
+    grid-template-columns: 1fr;
+  }
+  .info-section,
+  .form-section {
+    padding: 3rem 2rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .info-section,
+  .form-section {
+    padding: 2rem 1.5rem;
+  }
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+  .contact-card {
+    padding: 0.875rem 1rem;
+  }
+  .card-icon {
+    width: 40px;
+    height: 40px;
+  }
+}
